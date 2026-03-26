@@ -1,0 +1,52 @@
+# state.yaml — SOT (Single Source of Truth)
+# AR Treasure Hunt PWA Workflow
+# Only Orchestrator writes to this file.
+
+workflow:
+  name: "AR Treasure Hunt PWA"
+  current_step: 5
+  status: "in_progress"
+
+  autopilot:
+    enabled: true
+    decision_log_dir: "autopilot-logs/"
+    auto_approved_steps: [4]
+
+  parent_genome:
+    source: "AgenticWorkflow"
+    version: "2026-03-26"
+    inherited_dna: ["absolute-criteria", "sot-pattern", "3-phase-structure", "4-layer-qa", "safety-hooks", "adversarial-review", "decision-log", "context-preservation", "cross-step-traceability", "domain-knowledge-structure"]
+
+  outputs:
+    step-1: "research/ar-framework-validation.md"
+    step-2: "research/location-safety-research.md"
+    step-3: "research/ux-gamification-research.md"
+    step-4: "AUTO-APPROVED (autopilot-logs/step-4-decision.md)"
+    # step-5: "planning/system-architecture.md"
+    # step-6: "planning/prd.md"
+    # step-6-ko: "planning/prd.ko.md"
+    # step-7: "planning/ui-ux-design.md"
+    # step-8: "APPROVED (human review)"
+    # step-9: "src/ (scaffolding + DB migration + types)"
+    # step-10: "src/app/(admin)/**"
+    # step-11: "src/components/ar/** + src/hooks/useAR* + src/lib/ar/**"
+    # step-12: "src/app/(player)/**"
+    # step-13: "src/app/(leaderboard)/**"
+    # step-14: "src/app/sw.ts + src/lib/offline/** + PWA config"
+    # step-15: "testing/e2e-test-results.md"
+    # step-16: "deployed (human)"
+
+  pending_human_action:
+    step: null
+    options: []
+
+  known_issues: []
+
+  pacs:
+    enabled: true
+
+  resume_instructions: |
+    다음 세션에서 재개 시:
+    1. 이 파일(state.yaml)을 읽기
+    2. current_step 확인 후 해당 단계부터 재개
+    3. workflow.md의 해당 단계 Verification 기준 참조
